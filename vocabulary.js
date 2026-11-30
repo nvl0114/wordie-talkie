@@ -361,7 +361,7 @@
             { hanzi: "祭典", pinyin: "jìdiǎn", meaning: "upacara adat / festival ritual" }
         ],
 
-        /* ---------- Set 19 ---------- */
+        /* ---------- Set 20 ---------- */
         [
             { hanzi: "一轉眼", pinyin: "yì zhuǎnyǎn", meaning: "sekejap mata / tahu-tahu (waktu cepat berlalu)" },
             { hanzi: "感受", pinyin: "gǎnshòu", meaning: "perasaan / merasakan" },
@@ -381,6 +381,48 @@
             { hanzi: "一般來說", pinyin: "yìbān lái shuō", meaning: "umumnya / biasanya" },
             { hanzi: "當初", pinyin: "dāngchū", meaning: "dulu / waktu awalnya" },
             { hanzi: "意外", pinyin: "yìwài", meaning: "tak terduga / kecelakaan" }
+        ],
+
+        /* ---------- Set 21 (tempat tinggal / properti) ---------- */
+        [
+            { hanzi: "無論", pinyin: "wúlùn", meaning: "tidak peduli / apa pun (yang terjadi)", note: "Sama artinya dengan 不管, tapi lebih formal" },
+            { hanzi: "類型", pinyin: "lèixíng", meaning: "tipe / jenis" },
+            { hanzi: "華廈", pinyin: "huáshà", meaning: "gedung apartemen ber-lift (menengah, ±7–10 lantai)", note: "Istilah properti Taiwan, di antara 公寓 (tanpa lift) dan 電梯大樓 (gedung tinggi). Jangan ketuker dengan 華夏 (huáxià) = sebutan kuno untuk Tiongkok" },
+            { hanzi: "透天厝", pinyin: "tòutiāncuò", meaning: "rumah tapak bertingkat (satu keluarga punya dari lantai bawah sampai atap)", note: "Khas Taiwan, mirip ruko/rumah bertingkat" },
+            { hanzi: "需求", pinyin: "xūqiú", meaning: "kebutuhan" },
+            { hanzi: "文章", pinyin: "wénzhāng", meaning: "artikel / tulisan" },
+            { hanzi: "戶", pinyin: "hù", meaning: "rumah tangga / unit (kata bantu rumah)", note: "Contoh: 一棟有二十戶 = satu gedung ada 20 unit" },
+            { hanzi: "由於", pinyin: "yóuyú", meaning: "karena / dikarenakan (formal)" },
+            { hanzi: "屋齡", pinyin: "wūlíng", meaning: "umur bangunan" },
+            { hanzi: "設備", pinyin: "shèbèi", meaning: "fasilitas / peralatan" },
+            { hanzi: "預算", pinyin: "yùsuàn", meaning: "anggaran / budget" },
+            { hanzi: "一般", pinyin: "yìbān", meaning: "umum / biasa" },
+            { hanzi: "機能", pinyin: "jīnéng", meaning: "fungsi", note: "生活機能 = kemudahan akses (toko, pasar, transportasi) di sekitar rumah" },
+            { hanzi: "良好", pinyin: "liánghǎo", meaning: "baik / bagus" },
+            { hanzi: "地區", pinyin: "dìqū", meaning: "daerah / wilayah" },
+            { hanzi: "通常", pinyin: "tōngcháng", meaning: "biasanya" },
+            { hanzi: "住戶", pinyin: "zhùhù", meaning: "penghuni" },
+            { hanzi: "停車位", pinyin: "tíngchēwèi", meaning: "tempat parkir" },
+            { hanzi: "大約", pinyin: "dàyuē", meaning: "sekitar / kira-kira" },
+            { hanzi: "集中", pinyin: "jízhōng", meaning: "terpusat / fokus" },
+            { hanzi: "超過", pinyin: "chāoguò", meaning: "lebih dari / melebihi" },
+            { hanzi: "管理員", pinyin: "guǎnlǐyuán", meaning: "pengelola gedung / penjaga gedung" },
+            { hanzi: "系統", pinyin: "xìtǒng", meaning: "sistem" },
+            { hanzi: "警衛", pinyin: "jǐngwèi", meaning: "satpam / penjaga keamanan" },
+            { hanzi: "門禁卡", pinyin: "ménjìnkǎ", meaning: "kartu akses" },
+            { hanzi: "樓層", pinyin: "lóucéng", meaning: "lantai (tingkat gedung)" },
+            { hanzi: "充足", pinyin: "chōngzú", meaning: "cukup / mencukupi" },
+            { hanzi: "獨棟建築", pinyin: "dúdòng jiànzhú", meaning: "bangunan yang berdiri sendiri" },
+            { hanzi: "獨立", pinyin: "dúlì", meaning: "mandiri / terpisah sendiri" },
+            { hanzi: "車庫", pinyin: "chēkù", meaning: "garasi" },
+            { hanzi: "空間", pinyin: "kōngjiān", meaning: "ruang (space)" },
+            { hanzi: "自由", pinyin: "zìyóu", meaning: "bebas" },
+            { hanzi: "郊區", pinyin: "jiāoqū", meaning: "pinggiran kota" },
+            { hanzi: "大眾", pinyin: "dàzhòng", meaning: "masyarakat umum" },
+            { hanzi: "大眾交通工具", pinyin: "dàzhòng jiāotōng gōngjù", meaning: "transportasi umum" },
+            { hanzi: "根據", pinyin: "gēnjù", meaning: "berdasarkan / menurut" },
+            { hanzi: "此外", pinyin: "cǐwài", meaning: "selain itu", note: "Versi formal dari 另外" },
+            { hanzi: "管理", pinyin: "guǎnlǐ", meaning: "mengelola / manajemen" }
         ]
     ];
 
