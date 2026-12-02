@@ -11,6 +11,7 @@
         =====================================================
         WORDIE TALKIE — game.html
         Game translate 30 soal (acak dari vocabulary.js)
+        Semua soal ditampilkan sekaligus.
 
         Letakkan di ROOT, sejajar dengan template.html,
         script.js, dan vocabulary.js.
@@ -22,6 +23,8 @@
         Ronde 1: lihat arti Indonesia -> ketik hanzi (10 soal)
         Ronde 2: lihat hanzi + pinyin -> ketik arti   (10 soal)
         Ronde 3: pilihan ganda (5 Indo->hanzi, 5 hanzi->Indo)
+
+        Tombol "Nggak tau" = skip soal & langsung lihat jawaban.
         =====================================================
     -->
 
@@ -50,207 +53,213 @@
         color: var(--brown-light, #a89587);
     }
 
-    .game-card {
-        padding: 28px 24px;
+    .game-progress {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding: 12px 18px;
         border: 1px solid var(--border, #f0e0d8);
+        border-radius: 14px;
+        background: var(--white, #fff);
+        box-shadow: var(--shadow, 0 4px 14px rgba(0,0,0,0.06));
+        color: var(--brown, #5b4636);
+        font-weight: 800;
+    }
+
+    .game-score-box {
+        margin-bottom: 20px;
+        padding: 24px;
+        border: 2px solid var(--pink, #f4a1b5);
         border-radius: 20px;
+        background: var(--white, #fff);
+        color: var(--brown, #5b4636);
+        text-align: center;
+    }
+
+    .game-score-box .num {
+        margin: 4px 0;
+        font-size: 56px;
+        font-weight: 800;
+    }
+
+    .game-score-rounds {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .game-score-rounds span {
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--pink-light, #fde8ee);
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .game-section-title {
+        margin: 28px 0 12px;
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--brown, #5b4636);
+    }
+
+    .game-section-title small {
+        display: block;
+        margin-top: 2px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--brown-light, #a89587);
+    }
+
+    .q-card {
+        margin-bottom: 12px;
+        padding: 18px 20px;
+        border: 1px solid var(--border, #f0e0d8);
+        border-radius: 16px;
         background: var(--white, #fff);
         box-shadow: var(--shadow, 0 4px 14px rgba(0,0,0,0.06));
         color: var(--brown, #5b4636);
     }
 
-    .game-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 10px;
-        font-size: 14px;
-        font-weight: 800;
-        color: var(--brown-light, #a89587);
-    }
+    .q-card.ok  { border-color: #5cb85c; }
+    .q-card.bad { border-color: #e06666; }
 
-    .game-round-tag {
-        padding: 3px 12px;
-        border-radius: 999px;
-        background: var(--pink-light, #fde8ee);
+    .q-num {
+        margin: 0 0 6px;
         font-size: 12px;
         font-weight: 800;
-    }
-
-    .game-bar {
-        height: 8px;
-        margin-bottom: 26px;
-        border-radius: 999px;
-        background: var(--pink-light, #fde8ee);
-        overflow: hidden;
-    }
-
-    .game-bar-fill {
-        height: 100%;
-        width: 0;
-        border-radius: 999px;
-        background: var(--pink, #f4a1b5);
-        transition: width 0.3s ease;
-    }
-
-    .game-label {
-        margin: 0 0 8px;
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 0.5px;
+        letter-spacing: 1px;
         text-transform: uppercase;
         color: var(--brown-light, #a89587);
     }
 
-    .game-prompt {
-        margin: 0 0 4px;
-        font-size: 30px;
+    .q-prompt {
+        margin: 0;
+        font-size: 24px;
         font-weight: 800;
-        line-height: 1.3;
+        line-height: 1.35;
         word-break: break-word;
     }
 
-    .game-prompt.hanzi { font-size: 44px; }
+    .q-prompt.hanzi { font-size: 36px; }
 
-    .game-sub {
-        margin: 0 0 22px;
-        font-size: 18px;
+    .q-sub {
+        margin: 2px 0 0;
+        font-size: 16px;
         font-weight: 700;
         color: var(--brown-soft, #8a7160);
     }
 
-    .game-input-row {
+    .q-row {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-top: 22px;
+        margin-top: 14px;
     }
 
-    .game-input {
+    .q-input {
         flex: 1 1 220px;
         min-width: 0;
-        padding: 14px 16px;
+        padding: 12px 14px;
         border: 1px solid var(--border, #f0e0d8);
-        border-radius: 14px;
+        border-radius: 12px;
         background: var(--white, #fff);
         color: var(--brown, #5b4636);
-        font-size: 20px;
+        font-size: 18px;
         outline: none;
         transition: border-color 0.2s ease;
     }
 
-    .game-input:focus { border-color: var(--pink, #f4a1b5); }
+    .q-input:focus { border-color: var(--pink, #f4a1b5); }
+    .q-input:disabled { opacity: 0.7; }
 
     .game-btn {
-        padding: 14px 24px;
+        padding: 12px 20px;
         border: none;
-        border-radius: 14px;
+        border-radius: 12px;
         background: var(--pink, #f4a1b5);
         color: #fff;
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 800;
         cursor: pointer;
         transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .game-btn:hover { transform: translateY(-1px); }
-    .game-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+    .game-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .game-btn:disabled { opacity: 0.45; cursor: default; }
 
     .game-btn.ghost {
         background: var(--pink-light, #fde8ee);
         color: var(--brown, #5b4636);
     }
 
-    .game-options {
+    .game-btn.big {
+        padding: 16px 32px;
+        font-size: 17px;
+    }
+
+    .q-options {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 10px;
-        margin-top: 22px;
+        margin-top: 14px;
     }
 
-    .game-option {
-        padding: 16px 14px;
+    .q-option {
+        padding: 14px 12px;
         border: 2px solid var(--border, #f0e0d8);
-        border-radius: 14px;
+        border-radius: 12px;
         background: var(--white, #fff);
         color: var(--brown, #5b4636);
-        font-size: 17px;
+        font-size: 16px;
         font-weight: 700;
         text-align: center;
         cursor: pointer;
         transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .game-option.hanzi { font-size: 26px; }
-    .game-option:hover:not(:disabled) { border-color: var(--pink, #f4a1b5); }
-    .game-option:disabled { cursor: default; }
+    .q-option.hanzi { font-size: 24px; }
+    .q-option:hover:not(:disabled) { border-color: var(--pink, #f4a1b5); }
+    .q-option:disabled { cursor: default; }
+    .q-option.selected { border-color: var(--pink, #f4a1b5); background: var(--pink-light, #fde8ee); }
+    .q-option.correct  { border-color: #5cb85c; background: #e8f6e8; }
+    .q-option.wrong    { border-color: #e06666; background: #fdeaea; }
 
-    .game-option.correct { border-color: #5cb85c; background: #e8f6e8; }
-    .game-option.wrong   { border-color: #e06666; background: #fdeaea; }
+    .q-skip-row { margin-top: 12px; }
 
-    .game-feedback {
-        margin-top: 20px;
-        padding: 14px 16px;
-        border-radius: 14px;
-        font-size: 16px;
-        line-height: 1.6;
-    }
-
-    .game-feedback.ok  { background: #e8f6e8; }
-    .game-feedback.bad { background: #fdeaea; }
-
-    .game-feedback .big { font-size: 22px; font-weight: 800; }
-
-    .game-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 16px;
-    }
-
-    .game-result-score {
-        margin: 8px 0 4px;
-        font-size: 56px;
-        font-weight: 800;
-    }
-
-    .game-result-rounds {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        margin: 18px 0;
-    }
-
-    .game-result-round {
-        display: flex;
-        justify-content: space-between;
-        padding: 12px 16px;
-        border-radius: 12px;
-        background: var(--pink-light, #fde8ee);
-        font-weight: 700;
-    }
-
-    .game-review { margin-top: 20px; }
-
-    .game-review h3 { margin: 0 0 10px; font-size: 18px; }
-
-    .game-review-item {
-        padding: 10px 14px;
-        margin-bottom: 8px;
-        border: 1px solid var(--border, #f0e0d8);
+    .q-fb {
+        margin-top: 14px;
+        padding: 12px 14px;
         border-radius: 12px;
         font-size: 15px;
         line-height: 1.6;
     }
 
-    .game-review-item b { font-size: 18px; }
+    .q-fb.ok  { background: #e8f6e8; }
+    .q-fb.bad { background: #fdeaea; }
+    .q-fb .big { font-size: 20px; font-weight: 800; }
+    .q-fb .btn-line { margin-top: 8px; }
+
+    .game-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 28px 0 8px;
+    }
 
     @media (max-width: 600px) {
-        .game-card { padding: 22px 16px; }
-        .game-prompt { font-size: 26px; }
-        .game-prompt.hanzi { font-size: 40px; }
-        .game-options { grid-template-columns: 1fr; }
+        .q-card { padding: 16px 14px; }
+        .q-prompt { font-size: 22px; }
+        .q-prompt.hanzi { font-size: 34px; }
+        .q-options { grid-template-columns: 1fr; }
     }
 
 </style>
@@ -258,10 +267,10 @@
 
 <div class="game-header">
     <h1>🎮 Game Translate</h1>
-    <p>30 soal acak dari kosakata Wordie. Siap?</p>
+    <p>30 soal acak dari kosakata Wordie. Kalau nggak tau, pencet "Nggak tau" buat lihat jawabannya.</p>
 </div>
 
-<div class="game-card" id="gameRoot"></div>
+<div id="gameRoot"></div>
 
 
 <!--
@@ -276,16 +285,9 @@
 
         var root = document.getElementById("gameRoot");
 
-        var ROUND_NAMES = {
-            1: "Ronde 1 · Indo → Hanzi",
-            2: "Ronde 2 · Hanzi → Arti",
-            3: "Ronde 3 · Pilihan Ganda"
-        };
-
-        var questions = [];
-        var index = 0;
-        var answers = [];
         var vocab = [];
+        var items = [];
+        var graded = false;
 
 
         /* ---------- Helper ---------- */
@@ -315,7 +317,6 @@
 
         function meaningKey(v) { return normText(v.meaning); }
 
-        /* Semua jawaban arti yang dianggap benar untuk sebuah kata */
         function acceptedMeanings(v) {
 
             var list = [normText(v.meaning)];
@@ -395,377 +396,416 @@
             return out;
         }
 
-        function buildQuestions() {
+        function buildItems() {
 
             var words = pickWords(30);
-            var qs = [];
+            var list = [];
 
-            words.slice(0, 10).forEach(function (w) {
-                qs.push({ round: 1, type: "type-hanzi", word: w });
-            });
+            function add(round, type, word, options) {
+                list.push({
+                    round: round,
+                    type: type,
+                    word: word,
+                    options: options || null,
+                    value: "",
+                    selected: -1,
+                    skipped: false,
+                    locked: false,
+                    correct: false
+                });
+            }
 
-            words.slice(10, 20).forEach(function (w) {
-                qs.push({ round: 2, type: "type-meaning", word: w });
-            });
+            words.slice(0, 10).forEach(function (w) { add(1, "type-hanzi", w); });
+            words.slice(10, 20).forEach(function (w) { add(2, "type-meaning", w); });
 
             words.slice(20, 30).forEach(function (w, i) {
 
                 if (i < 5) {
-
-                    var optsH = shuffle([w].concat(distractors(w, "hanzi")));
-                    qs.push({ round: 3, type: "mc-id2hz", word: w, options: optsH });
-
+                    add(3, "mc-id2hz", w, shuffle([w].concat(distractors(w, "hanzi"))));
                 } else {
-
-                    var optsM = shuffle([w].concat(distractors(w, "meaning")));
-                    qs.push({ round: 3, type: "mc-hz2id", word: w, options: optsM });
+                    add(3, "mc-hz2id", w, shuffle([w].concat(distractors(w, "meaning"))));
                 }
             });
 
-            return qs;
+            return list;
         }
 
 
         /* ---------- Tampilan ---------- */
 
-        function header(q) {
+        function cardHtml(it, i) {
 
-            var pct = Math.round((index / questions.length) * 100);
+            var w = it.word;
+            var html = '<div class="q-card" id="card' + i + '">' +
+                       '<p class="q-num">Soal ' + (i + 1) + '</p>';
 
-            return '' +
-                '<div class="game-top">' +
-                    '<span class="game-round-tag">' + ROUND_NAMES[q.round] + '</span>' +
-                    '<span>Soal ' + (index + 1) + ' / ' + questions.length + '</span>' +
-                '</div>' +
-                '<div class="game-bar"><div class="game-bar-fill" style="width:' + pct + '%"></div></div>';
-        }
+            if (it.type === "type-hanzi") {
 
-        function renderStart() {
+                html += '<p class="q-prompt">' + esc(w.meaning) + '</p>' +
+                        '<div class="q-row">' +
+                            '<input type="text" class="q-input" data-i="' + i + '" ' +
+                            'placeholder="Ketik hanzi (tradisional)..." autocomplete="off" ' +
+                            'autocapitalize="off" spellcheck="false">' +
+                            '<button class="game-btn ghost skip-btn" data-i="' + i + '">Nggak tau</button>' +
+                        '</div>';
 
-            root.innerHTML =
-                '<p class="game-label">Cara main</p>' +
-                '<p style="line-height:1.8; margin:0 0 20px;">' +
-                    '<b>Ronde 1</b> — muncul arti Indonesia, kamu ketik hanzinya (10 soal).<br>' +
-                    '<b>Ronde 2</b> — muncul hanzi + pinyin, kamu ketik artinya (10 soal).<br>' +
-                    '<b>Ronde 3</b> — pilihan ganda: 5 soal Indo → hanzi, 5 soal hanzi → Indo.' +
-                '</p>' +
-                '<button class="game-btn" id="startBtn">Mulai main 🚀</button>';
+            } else if (it.type === "type-meaning") {
 
-            document.getElementById("startBtn").onclick = startGame;
-        }
-
-        function startGame() {
-
-            vocab = window.VOCAB || [];
-
-            if (vocab.length < 40) {
-                root.innerHTML = "Kosakata belum kebaca. Cek lokasi vocabulary.js ya.";
-                return;
-            }
-
-            questions = buildQuestions();
-            index = 0;
-            answers = [];
-
-            renderQuestion();
-        }
-
-        function renderQuestion() {
-
-            var q = questions[index];
-            var w = q.word;
-            var html = header(q);
-
-            if (q.type === "type-hanzi") {
-
-                html +=
-                    '<p class="game-label">Ketik hanzinya (huruf tradisional)</p>' +
-                    '<p class="game-prompt">' + esc(w.meaning) + '</p>' +
-                    inputRow("Ketik hanzi di sini...");
-
-            } else if (q.type === "type-meaning") {
-
-                html +=
-                    '<p class="game-label">Ketik artinya dalam bahasa Indonesia</p>' +
-                    '<p class="game-prompt hanzi">' + esc(w.hanzi) + '</p>' +
-                    '<p class="game-sub">' + esc(w.pinyin) + '</p>' +
-                    inputRow("Ketik artinya...");
-
-            } else if (q.type === "mc-id2hz") {
-
-                html +=
-                    '<p class="game-label">Pilih hanzi yang benar</p>' +
-                    '<p class="game-prompt">' + esc(w.meaning) + '</p>' +
-                    optionsHtml(q, "hanzi");
+                html += '<p class="q-prompt hanzi">' + esc(w.hanzi) + '</p>' +
+                        '<p class="q-sub">' + esc(w.pinyin) + '</p>' +
+                        '<div class="q-row">' +
+                            '<input type="text" class="q-input" data-i="' + i + '" ' +
+                            'placeholder="Ketik artinya..." autocomplete="off" ' +
+                            'autocapitalize="off" spellcheck="false">' +
+                            '<button class="game-btn ghost skip-btn" data-i="' + i + '">Nggak tau</button>' +
+                        '</div>';
 
             } else {
 
-                html +=
-                    '<p class="game-label">Pilih arti yang benar</p>' +
-                    '<p class="game-prompt hanzi">' + esc(w.hanzi) + '</p>' +
-                    '<p class="game-sub">' + esc(w.pinyin) + '</p>' +
-                    optionsHtml(q, "meaning");
+                var isHanziOpt = it.type === "mc-id2hz";
+
+                if (isHanziOpt) {
+                    html += '<p class="q-prompt">' + esc(w.meaning) + '</p>';
+                } else {
+                    html += '<p class="q-prompt hanzi">' + esc(w.hanzi) + '</p>' +
+                            '<p class="q-sub">' + esc(w.pinyin) + '</p>';
+                }
+
+                html += '<div class="q-options">';
+
+                it.options.forEach(function (o, oi) {
+                    html += '<button class="q-option' + (isHanziOpt ? " hanzi" : "") +
+                            '" data-i="' + i + '" data-o="' + oi + '">' +
+                            esc(isHanziOpt ? o.hanzi : o.meaning) + '</button>';
+                });
+
+                html += '</div>' +
+                        '<div class="q-skip-row">' +
+                            '<button class="game-btn ghost skip-btn" data-i="' + i + '">Nggak tau</button>' +
+                        '</div>';
             }
 
-            html += '<div id="feedback"></div>';
+            return html + '<div class="q-fb" id="fb' + i + '" style="display:none"></div></div>';
+        }
+
+        function render() {
+
+            var titles = {
+                1: ["Ronde 1 · Indo → Hanzi", "Lihat artinya, ketik hanzinya."],
+                2: ["Ronde 2 · Hanzi → Arti", "Lihat hanzi + pinyin, ketik artinya."],
+                3: ["Ronde 3 · Pilihan Ganda", "5 soal Indo → hanzi, lalu 5 soal hanzi → Indo."]
+            };
+
+            var html = '<div id="scoreBox"></div>' +
+                       '<div class="game-progress"><span>Terjawab: <span id="progNum">0</span> / 30</span>' +
+                       '<span id="progHint">Belum dicek</span></div>';
+
+            var lastRound = 0;
+
+            items.forEach(function (it, i) {
+
+                if (it.round !== lastRound) {
+                    lastRound = it.round;
+                    html += '<h2 class="game-section-title">' + titles[it.round][0] +
+                            '<small>' + titles[it.round][1] + '</small></h2>';
+                }
+
+                html += cardHtml(it, i);
+            });
+
+            html += '<div class="game-bottom">' +
+                    '<button class="game-btn big" id="gradeBtn">Cek jawaban ✅</button>' +
+                    '<button class="game-btn big ghost" id="againBtn">Acak soal baru 🔁</button>' +
+                    '</div>';
 
             root.innerHTML = html;
 
-            if (q.type === "type-hanzi" || q.type === "type-meaning") {
+            updateProgress();
+        }
 
-                var input = document.getElementById("answerInput");
-                var btn = document.getElementById("checkBtn");
 
-                input.focus();
+        /* ---------- Progress ---------- */
 
-                input.addEventListener("keydown", function (e) {
+        function isAnswered(it) {
 
-                    /* Jangan submit kalau Enter dipakai untuk konfirmasi IME */
-                    if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) {
-                        e.preventDefault();
-                        checkTyped();
-                    }
-                });
-
-                btn.onclick = checkTyped;
-
-            } else {
-
-                var buttons = root.querySelectorAll(".game-option");
-
-                Array.prototype.forEach.call(buttons, function (b) {
-                    b.onclick = function () {
-                        checkChoice(Number(b.getAttribute("data-i")));
-                    };
-                });
+            if (it.skipped) return true;
+            if (it.type === "type-hanzi" || it.type === "type-meaning") {
+                return normText(it.value) !== "";
             }
+            return it.selected >= 0;
         }
 
-        function inputRow(placeholder) {
+        function updateProgress() {
 
-            return '' +
-                '<div class="game-input-row">' +
-                    '<input type="text" id="answerInput" class="game-input" ' +
-                        'placeholder="' + placeholder + '" autocomplete="off" ' +
-                        'autocapitalize="off" spellcheck="false">' +
-                    '<button class="game-btn" id="checkBtn">Cek</button>' +
-                '</div>';
-        }
+            var n = items.filter(isAnswered).length;
+            var el = document.getElementById("progNum");
 
-        function optionsHtml(q, field) {
-
-            var html = '<div class="game-options">';
-
-            q.options.forEach(function (o, i) {
-
-                html +=
-                    '<button class="game-option' + (field === "hanzi" ? " hanzi" : "") +
-                    '" data-i="' + i + '">' + esc(o[field]) + '</button>';
-            });
-
-            return html + '</div>';
+            if (el) el.textContent = n;
         }
 
 
-        /* ---------- Cek jawaban ---------- */
+        /* ---------- Jawaban benar? ---------- */
 
-        function checkTyped() {
+        function evaluate(it) {
 
-            var q = questions[index];
-            var w = q.word;
-            var input = document.getElementById("answerInput");
-            var typed = input.value;
+            if (it.skipped) return false;
 
-            if (!normText(typed)) return;
+            var w = it.word;
 
-            var correct;
+            if (it.type === "type-hanzi") {
 
-            if (q.type === "type-hanzi") {
-
-                /* Terima semua kata yang artinya sama persis */
                 var ok = vocab.filter(function (v) {
                     return meaningKey(v) === meaningKey(w);
                 }).map(function (v) { return normHanzi(v.hanzi); });
 
-                correct = ok.indexOf(normHanzi(typed)) !== -1;
-
-            } else {
-
-                correct = acceptedMeanings(w).indexOf(normText(typed)) !== -1;
+                return ok.indexOf(normHanzi(it.value)) !== -1;
             }
 
-            input.disabled = true;
-            document.getElementById("checkBtn").disabled = true;
+            if (it.type === "type-meaning") {
+                return acceptedMeanings(w).indexOf(normText(it.value)) !== -1;
+            }
 
-            var record = {
-                q: q,
-                given: typed,
-                correct: correct,
-                overridable: !correct && q.type === "type-meaning"
-            };
-
-            answers[index] = record;
-
-            showFeedback(record);
+            return it.selected >= 0 && it.options[it.selected] === w;
         }
 
-        function checkChoice(i) {
+        function answerText(it) {
 
-            var q = questions[index];
-            var chosen = q.options[i];
-            var correct = chosen === q.word;
+            var w = it.word;
 
-            var buttons = root.querySelectorAll(".game-option");
-
-            Array.prototype.forEach.call(buttons, function (b, bi) {
-
-                b.disabled = true;
-
-                if (q.options[bi] === q.word) b.classList.add("correct");
-                else if (bi === i) b.classList.add("wrong");
-            });
-
-            var given = q.type === "mc-id2hz" ? chosen.hanzi : chosen.meaning;
-
-            var record = { q: q, given: given, correct: correct, overridable: false };
-
-            answers[index] = record;
-
-            showFeedback(record);
-        }
-
-        function answerText(w, q) {
-
-            if (q.type === "type-hanzi" || q.type === "mc-id2hz") {
-                return '<span class="big">' + esc(w.hanzi) + '</span> ' +
-                       '(' + esc(w.pinyin) + ')';
+            if (it.type === "type-hanzi" || it.type === "mc-id2hz") {
+                return '<span class="big">' + esc(w.hanzi) + '</span> (' + esc(w.pinyin) + ')';
             }
 
             return '<span class="big">' + esc(w.meaning) + '</span>';
         }
 
-        function showFeedback(record) {
 
-            var q = record.q;
-            var w = q.word;
-            var box = document.getElementById("feedback");
+        /* ---------- Tampilkan hasil per soal ---------- */
+
+        function lockCard(i) {
+
+            var it = items[i];
+            var card = document.getElementById("card" + i);
+
+            it.locked = true;
+
+            Array.prototype.forEach.call(card.querySelectorAll("input, button"), function (el) {
+                el.disabled = true;
+            });
+
+            if (it.options) {
+
+                Array.prototype.forEach.call(card.querySelectorAll(".q-option"), function (b, oi) {
+
+                    b.classList.remove("selected");
+
+                    if (it.options[oi] === it.word) b.classList.add("correct");
+                    else if (oi === it.selected) b.classList.add("wrong");
+                });
+            }
+        }
+
+        function showFeedback(i) {
+
+            var it = items[i];
+            var card = document.getElementById("card" + i);
+            var fb = document.getElementById("fb" + i);
+
+            card.classList.remove("ok", "bad");
+            card.classList.add(it.correct ? "ok" : "bad");
 
             var html;
 
-            if (record.correct) {
-
-                html = '<div class="game-feedback ok">✅ Bener! ' + answerText(w, q);
-
+            if (it.correct) {
+                html = '✅ Bener! ' + answerText(it);
+            } else if (it.skipped) {
+                html = '🤷 Nggak papa! Jawabannya: ' + answerText(it);
+            } else if (!isAnswered(it)) {
+                html = '⬜ Belum dijawab. Jawabannya: ' + answerText(it);
             } else {
-
-                html = '<div class="game-feedback bad">❌ Belum pas. Jawaban: ' + answerText(w, q);
+                html = '❌ Belum pas. Jawabannya: ' + answerText(it);
             }
 
-            if (w.note) html += '<br><small>' + esc(w.note) + '</small>';
+            if (it.word.note) html += '<br><small>' + esc(it.word.note) + '</small>';
 
-            html += '</div><div class="game-actions">';
-
-            if (record.overridable) {
-                html += '<button class="game-btn ghost" id="overrideBtn">Sebenernya aku bener 🙋</button>';
+            if (graded && !it.correct && !it.skipped && it.type === "type-meaning" && isAnswered(it)) {
+                html += '<div class="btn-line"><button class="game-btn ghost override-btn" data-i="' + i + '">' +
+                        'Sebenernya aku bener 🙋</button></div>';
             }
 
-            var last = index === questions.length - 1;
-
-            html += '<button class="game-btn" id="nextBtn">' +
-                    (last ? "Lihat hasil 🎉" : "Lanjut →") + '</button></div>';
-
-            box.innerHTML = html;
-
-            var nextBtn = document.getElementById("nextBtn");
-            nextBtn.focus();
-            nextBtn.onclick = next;
-
-            var over = document.getElementById("overrideBtn");
-
-            if (over) {
-                over.onclick = function () {
-                    record.correct = true;
-                    record.overridable = false;
-                    showFeedback(record);
-                };
-            }
-        }
-
-        function next() {
-
-            index++;
-
-            if (index >= questions.length) renderResult();
-            else renderQuestion();
+            fb.className = "q-fb " + (it.correct ? "ok" : "bad");
+            fb.innerHTML = html;
+            fb.style.display = "block";
         }
 
 
-        /* ---------- Hasil ---------- */
+        /* ---------- Skor ---------- */
 
-        function renderResult() {
+        function renderScore() {
 
             var total = 0;
-            var perRound = { 1: 0, 2: 0, 3: 0 };
+            var per = { 1: 0, 2: 0, 3: 0 };
 
-            answers.forEach(function (a) {
-                if (a.correct) {
+            items.forEach(function (it) {
+                if (it.correct) {
                     total++;
-                    perRound[a.q.round]++;
+                    per[it.round]++;
                 }
             });
 
             var msg = total >= 27 ? "Wah, jago banget! 🌟"
                     : total >= 20 ? "Mantap, tinggal dikit lagi! 💪"
                     : total >= 12 ? "Lumayan, terus latihan ya 🌱"
-                    : "Semangat, ulangi lagi pasti naik 🌸";
+                    : "Semangat, coba lagi pasti naik 🌸";
 
-            var html =
-                '<p class="game-label">Hasil akhir</p>' +
-                '<div class="game-result-score">' + total + ' / 30</div>' +
-                '<p style="margin:0;">' + msg + '</p>' +
-                '<div class="game-result-rounds">' +
-                    '<div class="game-result-round"><span>Ronde 1 · Indo → Hanzi</span><span>' + perRound[1] + ' / 10</span></div>' +
-                    '<div class="game-result-round"><span>Ronde 2 · Hanzi → Arti</span><span>' + perRound[2] + ' / 10</span></div>' +
-                    '<div class="game-result-round"><span>Ronde 3 · Pilihan Ganda</span><span>' + perRound[3] + ' / 10</span></div>' +
+            document.getElementById("scoreBox").innerHTML =
+                '<div class="game-score-box">' +
+                    '<div style="font-weight:800;">Skor kamu</div>' +
+                    '<div class="num">' + total + ' / 30</div>' +
+                    '<div>' + msg + '</div>' +
+                    '<div class="game-score-rounds">' +
+                        '<span>Ronde 1: ' + per[1] + ' / 10</span>' +
+                        '<span>Ronde 2: ' + per[2] + ' / 10</span>' +
+                        '<span>Ronde 3: ' + per[3] + ' / 10</span>' +
+                    '</div>' +
                 '</div>';
+        }
 
-            var wrong = answers.filter(function (a) { return !a.correct; });
+        function gradeAll() {
 
-            if (wrong.length) {
+            graded = true;
 
-                html += '<div class="game-review"><h3>Yang masih salah (' + wrong.length + ')</h3>';
+            items.forEach(function (it, i) {
 
-                wrong.forEach(function (a) {
+                if (!it.locked) {
+                    it.correct = evaluate(it);
+                    lockCard(i);
+                } else {
+                    it.correct = false;
+                }
 
-                    var w = a.q.word;
+                showFeedback(i);
+            });
 
-                    html += '<div class="game-review-item"><b>' + esc(w.hanzi) + '</b> · ' +
-                            esc(w.pinyin) + ' · ' + esc(w.meaning) +
-                            '<br><small>Jawabanmu: ' + esc(a.given || "-") + '</small></div>';
-                });
+            document.getElementById("gradeBtn").disabled = true;
+            document.getElementById("progHint").textContent = "Sudah dicek ✔";
 
-                html += '</div>';
+            renderScore();
+
+            document.getElementById("scoreBox").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+
+        /* ---------- Event ---------- */
+
+        root.addEventListener("input", function (e) {
+
+            if (!e.target.classList.contains("q-input")) return;
+
+            items[Number(e.target.getAttribute("data-i"))].value = e.target.value;
+            updateProgress();
+        });
+
+        root.addEventListener("keydown", function (e) {
+
+            if (!e.target.classList.contains("q-input")) return;
+
+            /* Enter (bukan konfirmasi IME) -> pindah ke soal ketik berikutnya */
+            if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) {
+
+                e.preventDefault();
+
+                var inputs = Array.prototype.filter.call(
+                    root.querySelectorAll(".q-input"),
+                    function (el) { return !el.disabled; }
+                );
+
+                var pos = inputs.indexOf(e.target);
+
+                if (pos !== -1 && inputs[pos + 1]) inputs[pos + 1].focus();
+            }
+        });
+
+        root.addEventListener("click", function (e) {
+
+            var t = e.target;
+
+            if (t.id === "gradeBtn") {
+                gradeAll();
+                return;
             }
 
-            html += '<div class="game-actions"><button class="game-btn" id="againBtn">Main lagi 🔁</button></div>';
+            if (t.id === "againBtn") {
+                startGame();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
 
-            root.innerHTML = html;
+            var iAttr = t.getAttribute("data-i");
 
-            document.getElementById("againBtn").onclick = startGame;
-        }
+            if (iAttr === null) return;
+
+            var i = Number(iAttr);
+            var it = items[i];
+
+            if (t.classList.contains("q-option")) {
+
+                if (it.locked) return;
+
+                it.selected = Number(t.getAttribute("data-o"));
+
+                Array.prototype.forEach.call(
+                    document.getElementById("card" + i).querySelectorAll(".q-option"),
+                    function (b) { b.classList.remove("selected"); }
+                );
+
+                t.classList.add("selected");
+                updateProgress();
+                return;
+            }
+
+            if (t.classList.contains("skip-btn")) {
+
+                if (it.locked) return;
+
+                it.skipped = true;
+                it.correct = false;
+
+                lockCard(i);
+                showFeedback(i);
+                updateProgress();
+                return;
+            }
+
+            if (t.classList.contains("override-btn")) {
+
+                it.correct = true;
+
+                showFeedback(i);
+                renderScore();
+            }
+        });
 
 
         /* ---------- Mulai ---------- */
 
-        function start() {
+        function startGame() {
 
             vocab = window.VOCAB || [];
-            renderStart();
+
+            if (vocab.length < 40) {
+                root.textContent = "Kosakata belum kebaca. Cek lokasi vocabulary.js ya.";
+                return;
+            }
+
+            graded = false;
+            items = buildItems();
+            render();
         }
 
         if (window.VOCAB) {
 
-            start();
+            startGame();
 
         } else {
 
@@ -781,7 +821,7 @@
             var loader = document.createElement("script");
 
             loader.src = base + "vocabulary.js";
-            loader.onload = start;
+            loader.onload = startGame;
 
             loader.onerror = function () {
                 root.textContent = "Gagal memuat vocabulary.js — cek lokasi filenya.";
